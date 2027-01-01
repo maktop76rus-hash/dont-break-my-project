@@ -229,7 +229,7 @@ def new_snapshot_dir():
     snapshot = RESTORE_DIR / base
     counter = 2
     while snapshot.exists():
-        snapshot = RESTORE_DIR / ("%s-%d" % (base, counter))
+        snapshot = RESTORE_DIR / ("%s-%02d" % (base, counter))
         counter += 1
     return snapshot
 
@@ -360,7 +360,14 @@ def cmd_undo(value):
         if not backup_file.is_file():
             failed.append("%s (backup missing)" % rel_text)
             continue
-        if sha256_file(backup_file) != entry["sha256"]:
+        try:
+            backup_hash = sha256_file(backup_file)
+        except OSError as exc:
+            failed.append(
+                "%s (cannot read backup: %s)" % (rel_text, exc.strerror or exc)
+            )
+            continue
+        if backup_hash != entry["sha256"]:
             failed.append("%s (backup changed)" % rel_text)
             continue
 
@@ -375,21 +382,26 @@ def cmd_undo(value):
             failed.append("%s (not a regular file, not overwritten)" % rel_text)
             continue
 
-        if not target.exists():
+        if target.exists():
+            try:
+                current_hash = sha256_file(target)
+            except OSError:
+                failed.append("%s (cannot read current file)" % rel_text)
+                continue
+            if current_hash == entry["sha256"]:
+                unchanged.append(rel_text)
+                continue
+            if not ask_overwrite(rel_text):
+                kept.append(rel_text)
+                continue
+
+        try:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(backup_file, target)
-            restored.append(rel_text)
+        except OSError as exc:
+            failed.append("%s (error: %s)" % (rel_text, exc.strerror or exc))
             continue
-
-        if sha256_file(target) == entry["sha256"]:
-            unchanged.append(rel_text)
-            continue
-
-        if ask_overwrite(rel_text):
-            shutil.copy2(backup_file, target)
-            restored.append(rel_text)
-        else:
-            kept.append(rel_text)
+        restored.append(rel_text)
 
     print("Snapshot: %s" % relative_text(snapshot))
     print("Restored: " + (format_list(restored) if restored else "nothing"))
@@ -404,6 +416,14 @@ def cmd_undo(value):
 
 
 def main(argv=None):
+    # Windows consoles/pipes often default to a legacy code page (cp1251 and
+    # friends); printing a file name outside it would crash the whole run.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
     parser = argparse.ArgumentParser(
         description="Make an undo snapshot before a risky action, or undo it later."
     )
