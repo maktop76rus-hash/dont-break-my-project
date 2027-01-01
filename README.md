@@ -1,6 +1,13 @@
 # Don't Break My Project
 
-A skill for people who build projects with AI. **Early version.**
+**Your AI says "Done!" but the app is broken?**
+This skill tells your AI agent to save a copy before editing, check its work and explain changes in plain words.
+
+**You:** Fix the login button.
+
+**Agent:** Saved a copy. Fixed it and ran the login test: passed. Not checked: the phone layout. Say "undo" to go back.
+
+**Early version.** Works as instructions for Claude Code and Codex.
 
 - Restore point and "undo"
 - Asks before dangerous actions
