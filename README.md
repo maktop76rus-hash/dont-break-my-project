@@ -1,29 +1,29 @@
-Don't Break My Project
+# Don't Break My Project
 
-A skill for people who build projects with AI. Early version.
+A skill for people who build projects with AI. **Early version.**
 
-• Restore point and "undo"
-• Asks before dangerous actions
-• Checks before saying "done", with no made-up libraries or stubs
-• Explains changes in plain words
-• Handoff between models (HANDOFF.md)
-• Two agents working together (TEAM.md)
-• Tips for saving tokens
+- Restore point and "undo"
+- Asks before dangerous actions
+- Checks before saying "done", with no made-up libraries or stubs
+- Explains changes in plain words
+- Handoff between models (HANDOFF.md)
+- Two agents working together (TEAM.md)
+- Tips for saving tokens
 
-Installation
+## Installation
 
-If you downloaded the ZIP, rename the folder to dont-break-my-project.
+If you downloaded the ZIP, rename the folder to `dont-break-my-project`.
 
-Claude Code: copy the folder to ~/.claude/skills/
-(Windows: %USERPROFILE%\.claude\skills\).
+**Claude Code:** copy the folder to `~/.claude/skills/`
+(Windows: `%USERPROFILE%\.claude\skills\`).
 
-ChatGPT Codex: put the folder in your project and add this line to AGENTS.md:
-Before working, read dont-break-my-project/SKILL.md
+**ChatGPT Codex:** put the folder in your project and add this line to `AGENTS.md`:
+`Before working, read dont-break-my-project/SKILL.md`
 
-To use Claude in the same project, add the same line to CLAUDE.md.
+To use Claude in the same project, add the same line to `CLAUDE.md`.
 
-Limitations
+## Limitations
 
 These are instructions, not a security barrier. An agent may ignore them, so keep backups.
 
-Add the service files (.restore/, .team-lock/, HANDOFF.md, TEAM.md) to .gitignore.
+Add the service files (`.restore/`, `.team-lock/`, `HANDOFF.md`, `TEAM.md`) to `.gitignore`.
