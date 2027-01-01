@@ -1,23 +1,29 @@
-# Не сломай мне проект
-Навык для тех, кто делает проекты с помощью ИИ.
+Don't Break My Project
 
-- Точка возврата и «верни как было»
-- Вопрос перед опасными действиями
-- Проверка перед «готово», без выдуманных библиотек и заглушек
-- Объяснение простыми словами
-- Эстафета между моделями (HANDOFF.md)
-- Совместная работа двух агентов (TEAM.md)
-- Подсказки по экономии токенов
+A skill for people who build projects with AI. Early version.
 
-## Установка
-Claude Code: скопируйте папку `dont-break-my-project` в `~/.claude/skills/`
-(Windows: `%USERPROFILE%\.claude\skills\`).
+• Restore point and "undo"
+• Asks before dangerous actions
+• Checks before saying "done", with no made-up libraries or stubs
+• Explains changes in plain words
+• Handoff between models (HANDOFF.md)
+• Two agents working together (TEAM.md)
+• Tips for saving tokens
 
-Для ChatGPT/Codex: положите папку в проект и добавьте в `AGENTS.md`:
-`Перед работой прочитай dont-break-my-project/SKILL.md`
-Для Claude в том же проекте добавьте эту строку в `CLAUDE.md`.
+Installation
 
-## Ограничения
-Это инструкции, а не защита. Агент может их нарушить, поэтому держите резервные копии.
+If you downloaded the ZIP, rename the folder to dont-break-my-project.
 
-Служебные файлы (`.restore/`, `.team-lock/`, `HANDOFF.md`, `TEAM.md`) добавьте в `.gitignore`.
+Claude Code: copy the folder to ~/.claude/skills/
+(Windows: %USERPROFILE%\.claude\skills\).
+
+ChatGPT Codex: put the folder in your project and add this line to AGENTS.md:
+Before working, read dont-break-my-project/SKILL.md
+
+To use Claude in the same project, add the same line to CLAUDE.md.
+
+Limitations
+
+These are instructions, not a security barrier. An agent may ignore them, so keep backups.
+
+Add the service files (.restore/, .team-lock/, HANDOFF.md, TEAM.md) to .gitignore.
