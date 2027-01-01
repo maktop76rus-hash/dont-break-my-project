@@ -3,6 +3,27 @@
 **Your AI says "Done!" but the app is broken?**
 This skill tells your AI agent to save a copy before editing, check its work and explain changes in plain words.
 
+## Install in 1-2 commands
+
+**Claude Code** — in a Claude Code chat, type these two lines:
+
+```
+/plugin marketplace add maktop76rus-hash/dont-break-my-project
+/plugin install dont-break-my-project@dont-break-my-project
+```
+
+**OpenCode** — in a terminal, run one line:
+
+```
+opencode plugin add github:maktop76rus-hash/dont-break-my-project
+```
+
+Or add `"plugins": ["github:maktop76rus-hash/dont-break-my-project"]` to your `opencode.json` (needs OpenCode 2.0.4 or later).
+
+The skill turns on by itself in every new chat — nothing else to do. After installing, the agent reminds you where its files are; say "не сломай" or just start working.
+
+No plugin? Copy the folder by hand — see "Installation" below. The scripts in `scripts/` need Python 3.8+ (optional; without it the rules still work).
+
 **You:** Fix the login button.
 
 **Agent:** Saved a copy. Fixed it and ran the login test: passed. Not checked: the phone layout. Say "undo" to go back.

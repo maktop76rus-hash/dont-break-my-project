@@ -1,0 +1,19 @@
+{
+  "name": "dont-break-my-project",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: turns the dont-break-my-project skill on in every chat",
+  "type": "module",
+  "main": ".opencode/plugins/dont-break-my-project.js",
+  "exports": {
+    ".": "./.opencode/plugins/dont-break-my-project.js"
+  },
+  "files": [
+    ".claude-plugin",
+    ".opencode",
+    "hooks",
+    "references",
+    "scripts",
+    "SKILL.md"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"dont-break-my-project skill is active. Before the first file edit or risky command read the dont-break-my-project SKILL.md and follow it. Save a restore point first. Ask before dangerous actions.\""
+          }
+        ]
+      }
+    ]
+  }
+}

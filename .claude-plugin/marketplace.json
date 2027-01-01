@@ -1,0 +1,18 @@
+{
+  "name": "dont-break-my-project",
+  "description": "Marketplace for the dont-break-my-project skill",
+  "owner": {
+    "name": "Dndj"
+  },
+  "plugins": [
+    {
+      "name": "dont-break-my-project",
+      "description": "Saves a restore point before the AI edits files, checks its work and explains changes in plain words.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "Dndj"
+      }
+    }
+  ]
+}
