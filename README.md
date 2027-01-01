@@ -27,6 +27,8 @@ This skill tells your AI agent to save a copy before editing, check its work and
 **ChatGPT Codex:** put the folder in your project and add this line to `AGENTS.md`:
 `Before working, read dont-break-my-project/SKILL.md`
 
+**Undo script (optional):** `scripts/undo_guard.py` needs Python 3.8+ installed (standard library only, no extra packages). Without Python the skill still works — the agent just copies files by hand.
+
 To use Claude in the same project, add the same line to `CLAUDE.md`.
 
 ## Limitations
