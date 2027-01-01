@@ -57,6 +57,12 @@ SECRET_NAMES = {
     "id_dsa",
     "id_ecdsa",
     "id_ed25519",
+    ".bash_history",
+    ".zsh_history",
+    ".python_history",
+    ".psql_history",
+    ".mysql_history",
+    ".node_repl_history",
 }
 SECRET_SUFFIXES = (
     ".pem",
@@ -69,6 +75,41 @@ SECRET_SUFFIXES = (
     ".ppk",
     ".secret",
     ".secrets",
+)
+SECRET_STEMS = {
+    "password",
+    "passwords",
+    "passwd",
+    "secret",
+    "secrets",
+    "credential",
+    "credentials",
+    "api_key",
+    "api-key",
+    "apikey",
+    "api_keys",
+    "token",
+    "tokens",
+    "private_key",
+    "private-key",
+}
+SECRET_DATA_SUFFIXES = (
+    "",
+    ".txt",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".ini",
+    ".cfg",
+    ".conf",
+    ".csv",
+    ".tsv",
+    ".xml",
+    ".properties",
+    ".log",
+    ".bak",
+    ".backup",
 )
 
 
@@ -85,6 +126,13 @@ def relative_text(path):
         return path.relative_to(ROOT).as_posix()
     except ValueError:
         return path.as_posix()
+
+
+def is_link(path):
+    if path.is_symlink():
+        return True
+    is_junction = getattr(path, "is_junction", None)
+    return bool(is_junction and is_junction())
 
 
 def dir_skip_reason(rel_path):
@@ -112,7 +160,12 @@ def file_skip_reason(rel_path):
         return "secret"
     if name.startswith("service-account") and name.endswith(".json"):
         return "secret"
+    if name.startswith("client_secret"):
+        return "secret"
     if name.endswith(SECRET_SUFFIXES):
+        return "secret"
+    stem, suffix = os.path.splitext(name)
+    if stem.lower() in SECRET_STEMS and suffix.lower() in SECRET_DATA_SUFFIXES:
         return "secret"
     return None
 
@@ -150,7 +203,7 @@ def collect_files(raw_paths):
             for name in sorted(dirs):
                 dir_path = current_path / name
                 rel_path = dir_path.relative_to(ROOT)
-                if dir_path.is_symlink():
+                if is_link(dir_path):
                     add_skip(relative_text(rel_path), "symlink")
                     continue
                 reason = dir_skip_reason(rel_path)
@@ -162,7 +215,7 @@ def collect_files(raw_paths):
             for name in sorted(filenames):
                 file_path = current_path / name
                 rel_path = file_path.relative_to(ROOT)
-                if file_path.is_symlink():
+                if is_link(file_path):
                     add_skip(relative_text(rel_path), "symlink")
                     continue
                 reason = file_skip_reason(rel_path)
@@ -178,7 +231,7 @@ def collect_files(raw_paths):
         candidate = Path(raw)
         if not candidate.is_absolute():
             candidate = ROOT / candidate
-        if candidate.is_symlink():
+        if is_link(candidate):
             add_skip(relative_text(candidate), "symlink")
             continue
         try:
@@ -295,6 +348,10 @@ def find_snapshot(value):
             if alternative.exists():
                 candidate = alternative
         candidate = candidate.resolve()
+        try:
+            candidate.relative_to(RESTORE_DIR.resolve())
+        except ValueError:
+            return None
         if not (candidate / "manifest.json").is_file():
             return None
         return candidate
@@ -328,6 +385,20 @@ def ask_overwrite(rel_text):
     return answer in ("y", "yes", "д", "да")
 
 
+def save_overwritten(snapshot, rel_path, target):
+    original = snapshot / "overwritten" / rel_path
+    destination = original
+    counter = 2
+    while destination.exists():
+        destination = original.with_name(
+            "%s-%02d%s" % (original.stem, counter, original.suffix)
+        )
+        counter += 1
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(target, destination)
+    return relative_text(destination)
+
+
 def cmd_undo(value):
     snapshot = find_snapshot(value)
     if snapshot is None:
@@ -345,6 +416,7 @@ def cmd_undo(value):
     restored = []
     unchanged = []
     kept = []
+    saved = []
     failed = []
 
     for entry in entries:
@@ -372,6 +444,14 @@ def cmd_undo(value):
             continue
 
         target = ROOT / rel_path
+        try:
+            parent_real = target.parent.resolve(strict=False)
+        except OSError:
+            failed.append("%s (bad path, not restored)" % rel_text)
+            continue
+        if parent_real != ROOT and ROOT not in parent_real.parents:
+            failed.append("%s (path escapes project, not restored)" % rel_text)
+            continue
         if target.is_symlink():
             failed.append("%s (now a symlink, not overwritten)" % rel_text)
             continue
@@ -394,6 +474,14 @@ def cmd_undo(value):
             if not ask_overwrite(rel_text):
                 kept.append(rel_text)
                 continue
+            try:
+                saved.append(save_overwritten(snapshot, rel_path, target))
+            except OSError as exc:
+                failed.append(
+                    "%s (cannot save current version: %s)"
+                    % (rel_text, exc.strerror or exc)
+                )
+                continue
 
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -407,6 +495,8 @@ def cmd_undo(value):
     print("Restored: " + (format_list(restored) if restored else "nothing"))
     if kept:
         print("Kept newer versions (not overwritten): " + format_list(kept))
+    if saved:
+        print("Newer copies saved before overwrite: " + format_list(saved))
     if unchanged:
         print("Already matched the backup: " + format_list(unchanged))
     if failed:
