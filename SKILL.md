@@ -11,6 +11,8 @@ description: Use whenever changing files or running commands in someone's projec
 3. Check before claiming done: read references/proof.md.
 4. Explain in plain words: what changed, what might break, and one manual check ("click X, you should see Y").
 5. Before a risky action, run `python <skill-dir>/scripts/undo_guard.py backup <paths>` from the project root: it copies the files and prints what will and will not come back (secrets like `.env` are skipped and listed). Undo with `python <skill-dir>/scripts/undo_guard.py undo`; it asks before overwriting newer changes.
+6. During long work, save a working point with `python <skill-dir>/scripts/checkpoint.py save [paths]` from the project root; go back with `python <skill-dir>/scripts/checkpoint.py restore` - it asks first and saves the current versions before overwriting (secrets are skipped, new files are not deleted).
+7. Installing this skill: follow INSTALL.md (OpenCode: copy to `~/.config/opencode/skills/<name from SKILL.md>/`; never overwrite other skills or files there without asking the user).
 
 ## Read when needed
 - Work spans sessions, limits may run out, or "continue": references/handoff.md
