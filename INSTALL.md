@@ -1,6 +1,19 @@
-# Install "Don't break my project" in OpenCode
+# Install "Don't break my project"
 
 Instructions for an agent. Never delete or overwrite anything without asking the user first.
+
+## Claude Code
+
+In a Claude Code chat, type these two lines:
+
+```
+/plugin marketplace add maktop76rus-hash/dont-break-my-project
+/plugin install dont-break-my-project@dont-break-my-project
+```
+
+The plugin adds this skill (SKILL.md at the plugin root) and a SessionStart hook that reminds the agent to follow this skill in every new chat.
+
+## OpenCode
 
 1. Take the skill name from the `name:` line in `SKILL.md` front matter. It is `dont-break-my-project`.
 2. Target folder: `~/.config/opencode/skills/dont-break-my-project/`

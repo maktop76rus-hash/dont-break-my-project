@@ -18,7 +18,7 @@ This skill tells your AI agent to save a copy before editing, check its work and
 opencode plugin add github:maktop76rus-hash/dont-break-my-project
 ```
 
-Or add `"plugins": ["github:maktop76rus-hash/dont-break-my-project"]` to your `opencode.json` (needs OpenCode 2.0.4 or later).
+Or, for a local folder, add its path as a one-line entry in `opencode.json`: `"plugins": ["C:/path/to/dont-break-my-project"]`. A reload or a new session picks it up.
 
 The skill turns on by itself in every new chat — nothing else to do. After installing, the agent reminds you where its files are; say "не сломай" or just start working.
 
