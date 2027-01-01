@@ -1,0 +1,17 @@
+---
+name: dont-break-my-project
+description: Use whenever changing files or running commands in someone's project, especially for a non-programmer, before saying work is done, when handing work to another agent, or when two agents (e.g. Claude and ChatGPT/Codex) share a project. Also for "не сломай", "верни как было", "готово?", "продолжай". Not for plain chat.
+---
+
+# Don't break my project
+
+## Always
+1. Restore point before changing things: copy every file you will edit or delete into .restore/<date-time>/ keeping its path, and list files you create in .restore/<date-time>/NEW.txt. Do not rely on a git diff or stash alone: they can miss untracked files. Keep .restore out of git and never copy secrets into a shared place. On "undo", restore those copies and remove only files listed in NEW.txt. If a file changed after your edit, ask first.
+2. Stop and ask before deleting, overwriting, publishing, deploying, spending money or exposing secrets.
+3. Check before claiming done: read references/proof.md.
+4. Explain in plain words: what changed, what might break, and one manual check ("click X, you should see Y").
+
+## Read when needed
+- Work spans sessions, limits may run out, or "continue": references/handoff.md
+- Another agent works on this project: references/teamwork.md
+- Large files, long logs, long sessions: references/tokens.md
