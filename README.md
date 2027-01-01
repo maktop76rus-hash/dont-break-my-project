@@ -7,7 +7,7 @@ This skill tells your AI agent to save a copy before editing, check its work and
 
 **Agent:** Saved a copy. Fixed it and ran the login test: passed. Not checked: the phone layout. Say "undo" to go back.
 
-**Early version.** Works as instructions for Claude Code and Codex.
+**Early version. Not tested yet** on AI agents. Instructions for Claude Code and Codex are included, but the skill has not been checked in practice.
 
 - Restore point and "undo"
 - Asks before dangerous actions
@@ -19,7 +19,7 @@ This skill tells your AI agent to save a copy before editing, check its work and
 
 ## Installation
 
-If you downloaded the ZIP, rename the folder to `dont-break-my-project`.
+**Download ZIP:** open https://github.com/maktop76rus-hash/dont-break-my-project, click the green **Code** button and choose **Download ZIP**. Unzip it and rename the folder to `dont-break-my-project`.
 
 **Claude Code:** copy the folder to `~/.claude/skills/`
 (Windows: `%USERPROFILE%\.claude\skills\`).
